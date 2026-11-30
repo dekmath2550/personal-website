@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poramet Sriklueab</title>
+  <meta name="description" content="Poramet Sriklueab — first-year Computer Engineering and Digital Technology student at Chulalongkorn University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Colors (edit here to change the theme) ===== */
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --text: #1c1c1a;
+      --muted: #6b6b66;
+      --border: #e6e4dc;
+      --accent: #2f6fde;
+      --accent-soft: #e8f0fd;
+    }
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --text: #f0efe9;
+      --muted: #a3a29b;
+      --border: #2e2d2a;
+      --accent: #7aa7ff;
+      --accent-soft: #1e2a40;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== Navbar ===== */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: "JetBrains Mono", monospace; font-weight: 600; color: var(--text); }
+    .logo:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .icon-btn {
+      background: none; border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 18px;
+    }
+    .menu-btn { display: none; }
+
+    /* ===== Hero ===== */
+    .hero { padding: 96px 0 72px; }
+    .hero .hello { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.2; margin-bottom: 8px; }
+    .hero .role { font-size: 1.2rem; font-weight: 500; margin-bottom: 16px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin-bottom: 14px; }
+    .hero .status {
+      display: inline-flex; align-items: center; gap: 8px; font-size: .95rem;
+      color: var(--muted); margin: 8px 0 32px;
+    }
+    .hero .status::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fb36d;
+    }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 500;
+      background: var(--accent); color: #fff; margin-right: 10px; margin-bottom: 10px;
+    }
+    .btn:hover { text-decoration: none; opacity: .9; }
+    .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    /* ===== Sections ===== */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.8rem; margin-bottom: 24px; }
+    section h2::before { content: "# "; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+    h3.sub { font-size: 1rem; color: var(--muted); font-weight: 500; margin: 28px 0 12px; }
+
+    .about-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+    .avatar {
+      width: 200px; height: 200px; border-radius: 20px; object-fit: cover;
+      background: var(--accent-soft); display: grid; place-items: center;
+      font-size: 64px; font-weight: 700; color: var(--accent);
+    }
+    .about-grid p { margin-bottom: 14px; color: var(--muted); }
+
+    /* Profile photo: portrait frame + offset accent outline */
+    .photo-wrap { position: relative; width: 200px; }
+    .photo-wrap::before {
+      content: ""; position: absolute; inset: 0;
+      transform: translate(14px, 14px);
+      border: 2px solid var(--accent); border-radius: 18px; z-index: 0;
+      transition: transform .3s;
+    }
+    .photo-wrap:hover::before { transform: translate(8px, 8px); }
+    img.avatar {
+      position: relative; z-index: 1; display: block;
+      width: 200px; height: 250px;
+      object-fit: cover; object-position: center top;
+      border-radius: 18px; background: #fff;
+      box-shadow: 0 0 0 1px var(--border), 0 14px 30px rgba(0, 0, 0, .12);
+    }
+    .photo-wrap .avatar:not(img) { position: relative; z-index: 1; width: 200px; height: 250px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      padding: 6px 14px; border-radius: 999px; font-size: .9rem;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .skill.soft { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: inherit; }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { margin-bottom: 4px; }
+    .badge {
+      display: inline-block; font-size: .75rem; padding: 2px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 12px;
+    }
+    .card ul { color: var(--muted); font-size: .95rem; margin: 0 0 16px 18px; }
+    .tags { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--muted); margin-bottom: 12px; }
+
+    .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 24px; }
+    .timeline li { position: relative; margin-bottom: 28px; }
+    .timeline li:last-child { margin-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -31px; top: 8px;
+      width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+    }
+    .timeline .date { font-family: "JetBrains Mono", monospace; font-size: .85rem; color: var(--muted); }
+    .timeline p { color: var(--muted); }
+
+    .achievements { list-style: none; display: grid; gap: 12px; }
+    .achievements li {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    }
+    .achievements .title { font-weight: 500; }
+    .achievements .year { font-family: "JetBrains Mono", monospace; color: var(--muted); font-size: .9rem; }
+    .achievements .detail { color: var(--muted); font-size: .95rem; grid-column: 1 / -1; }
+    .achievements .award { color: var(--accent); }
+    .achievements .sessions { list-style: disc; margin: 6px 0 0 18px; display: grid; gap: 6px; }
+    .achievements .sessions li { display: list-item; background: none; border: 0; padding: 0; }
+    .achievements .sessions strong { color: var(--text); font-weight: 500; }
+
+    .contact p { color: var(--muted); margin-bottom: 20px; }
+    .socials { display: flex; flex-wrap: wrap; }
+    .contact-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
+    .contact-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+    .contact-list .label {
+      min-width: 90px; font-family: "JetBrains Mono", monospace; font-size: .85rem; color: var(--muted);
+    }
+    .contact-list a, .contact-list span:not(.label) { font-size: 1.05rem; word-break: break-all; }
+
+    footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    /* ===== Fade-in on scroll ===== */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ===== Mobile ===== */
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; text-align: center; padding: 12px 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .photo-wrap { width: 160px; margin-bottom: 14px; }
+      img.avatar, .photo-wrap .avatar:not(img) { width: 160px; height: 200px; font-size: 48px; }
+      .hero { padding: 64px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">&lt;Poramet /&gt;</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button></li>
+      </ul>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <div class="hello">Hi, I'm</div>
+      <h1>Poramet Sriklueab</h1>
+      <div class="role">Aspiring Full Stack Developer · CEDT @ Chulalongkorn University</div>
+      <p>First-year Computer Engineering and Digital Technology student, interested in full stack web development. Currently learning C++ and the basics of HTML and CSS, with a background in mathematics and problem-solving.</p>
+      <div class="status">Looking for an internship to learn from real projects and build practical development skills.</div>
+      <div>
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn outline">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="reveal">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <!-- Profile photo: put a file named me.jpg in the same folder as this page.
+             If it's missing, the "PS" initials show instead. -->
+        <div class="photo-wrap">
+          <img class="avatar" src="me.jpg" alt="Poramet Sriklueab"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="avatar" style="display:none">PS</div>
+        </div>
+        <div>
+          <p>I'm a first-year Computer Engineering and Digital Technology (CEDT) student at Chulalongkorn University.</p>
+          <p>I'm interested in full stack web development, from the interfaces people use to the logic and data behind them. Right now I'm learning C++ and the basics of HTML and CSS.</p>
+          <p>My background in mathematics and problem-solving helps me break problems into clear logical steps. I'm looking for an internship to learn from real projects and build practical development skills.</p>
+
+          <h3 class="sub">Technical Skills</h3>
+          <div class="skills">
+            <span class="skill">C++</span>
+            <span class="skill">HTML (Basic)</span>
+            <span class="skill">CSS (Basic)</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">VS Code</span>
+          </div>
+
+          <h3 class="sub">Soft Skills</h3>
+          <div class="skills">
+            <span class="skill soft">Problem-Solving</span>
+            <span class="skill soft">Logical Thinking</span>
+            <span class="skill soft">Willingness to Learn</span>
+            <span class="skill soft">Teamwork</span>
+            <span class="skill soft">Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="card">
+          <h3>Personal Portfolio Website</h3>
+          <span class="badge">In Progress</span>
+          <ul>
+            <li>Building a personal website with HTML and CSS to showcase my projects and activities.</li>
+            <li>Practicing page layout and styling, and keeping the source code on GitHub.</li>
+          </ul>
+          <div class="tags">HTML · CSS</div>
+          <a href="https://github.com/dekmath2550" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li>
+          <div class="date">2026 — Present</div>
+          <h3>Chulalongkorn University</h3>
+          <p>Faculty of Engineering · B.Eng. in Computer Engineering and Digital Technology (CEDT)</p>
+        </li>
+        <li>
+          <div class="date">High School</div>
+          <h3>Surawittayakarn School</h3>
+          <p>Science, Mathematics, Technology and Environment Program (SMTE)</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Activities & Achievements ===== -->
+    <section id="achievements" class="reveal">
+      <h2>Activities &amp; Achievements</h2>
+
+      <h3 class="sub">University</h3>
+      <ul class="achievements">
+        <li>
+          <span class="title">CEDT Friday Activities · Chulalongkorn University</span>
+          <span class="year">2026</span>
+          <ul class="detail sessions">
+            <li><strong>Chula</strong> — Hello Computer Engineering World 2026: an overview of career paths in computer engineering.</li>
+            <li><strong>Inteltion</strong> — Data &amp; AI Consulting Career Talk: how data and AI are used in business.</li>
+            <li><strong>T.C.C</strong> — Discover Your Future with TCC Technology Group: how large IT projects are run.</li>
+            <li><strong>Go Digit</strong> — Tech Product Management / Business Analyst: how user needs become product requirements.</li>
+            <li><strong>KPMG</strong> — Introduction to the World of Consulting: an introduction to how consulting work is done.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="sub">High School</h3>
+      <ul class="achievements">
+        <li>
+          <span class="title">PSU Mathematics Competition — <span class="award">Honorable Mention</span></span>
+          <span class="year">2025</span>
+          <span class="detail">Practiced breaking problems into clear logical steps, a habit that helps in programming.</span>
+        </li>
+        <li>
+          <span class="title">ASMOPSS Thailand, Mathematics — <span class="award">Honorable Mention</span></span>
+          <span class="year">2025</span>
+          <span class="detail">Strengthened logical reasoning, a foundation for algorithmic thinking.</span>
+        </li>
+        <li>
+          <span class="title">Science Camp Assistant · Surawittayakarn School</span>
+          <span class="year">2024</span>
+          <span class="detail">Helped run science activities for students, practicing teamwork and clear communication.</span>
+        </li>
+        <li>
+          <span class="title">Sirin Math-Science-English Test — <span class="award">Silver Medal, Mathematics</span></span>
+          <span class="year">2023</span>
+          <span class="detail">Solved problems accurately under time limits, building attention to detail.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="contact reveal">
+      <h2>Contact</h2>
+      <p>I'm open to internship opportunities and always happy to connect. Feel free to reach out!</p>
+      <ul class="contact-list">
+        <li><span class="label">Email</span><a href="mailto:dekmath2550@gmail.com">dekmath2550@gmail.com</a></li>
+        <li><span class="label">GitHub</span><a href="https://github.com/dekmath2550" target="_blank" rel="noopener">github.com/dekmath2550</a></li>
+        <li><span class="label">Location</span><span>Bangkok, Thailand</span></li>
+        <!-- Put your resume file named resume.pdf in the same folder as this page -->
+        <li><span class="label">Resume</span><a href="resume.pdf" target="_blank" rel="noopener">resume.pdf</a></li>
+        <!-- Add LinkedIn later:
+        <li><span class="label">LinkedIn</span><a href="https://linkedin.com/in/your-id" target="_blank" rel="noopener">linkedin.com/in/your-id</a></li> -->
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Poramet Sriklueab · Built with HTML &amp; CSS
+  </footer>
+
+  <script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Light / dark theme toggle (remembered in the browser)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    function setTheme(t) {
+      root.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("theme", t); } catch (e) {}
+    }
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    themeBtn.onclick = () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+    // Mobile menu
+    const navLinks = document.getElementById("navLinks");
+    document.getElementById("menuBtn").onclick = () => navLinks.classList.toggle("open");
+    navLinks.querySelectorAll("a").forEach(a => a.onclick = () => navLinks.classList.remove("open"));
+
+    // Fade-in when scrolled into view
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
